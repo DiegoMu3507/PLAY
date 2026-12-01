@@ -1,0 +1,11 @@
+# RNF-06 · Prueba sin conexión · 30/11/2026 21:05
+Procedimiento: primera visita con red; se corta la red (modo sin conexión de Chrome); se navega, se abre un juego, se recarga y se abre una pestaña nueva.
+
+SW controla: true · archivos en caché: 15
+/juegos: OK «Catálogo de Juegos 🎮 Explora nuestra colección de juegos di»
+/informacion: OK «📚 Información sobre TDAH 16 guías escritas con claridad y e»
+/recompensas: OK «🏆 Sala de Trofeos Aquí puedes ver todas las medallas que ha»
+/: OK «🧠 Aprende y juega con mente enfocada 50 juegos interactivos»
+/juegos/memory-match: 🎴 Memoria Visual Memoria 7-9 años Movimientos: 0 Aciertos: 
+recarga sin red: 🎴 Memoria Visual Memoria 7-9 años Movimientos: 0 Aciertos: 
+pestaña nueva sin red /informacion: 📚 Información sobre TDAH 16 guías escritas con claridad y e

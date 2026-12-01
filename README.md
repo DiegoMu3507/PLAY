@@ -1,73 +1,33 @@
-# React + TypeScript + Vite
+# TEA PLAY
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Juegos cortos para niñas y niños con TDAH (4–16 años) y guías claras, con fuentes, para sus familias. Se juega sin cuenta y sin conexión; la cuenta del tutor es opcional y sincroniza con Supabase.
+Equipo **Los Fresitos** (Viviana Navarro Plascencia, Diego Muñoz Cisneros, Juan Carlos Gutiérrez Hernández) · CUALTOS · IL372 Laboratorio de Diseño de Software.
 
-Currently, two official plugins are available:
+## Cómo correrlo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev          # desarrollo en http://localhost:5173
+npm run build && npm run preview   # build de producción (activa el uso sin conexión)
+npm run test:run     # pruebas unitarias (Vitest)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Sin `.env` la app funciona en **modo local** (progreso en el navegador, sin inicio de sesión). Para cuentas y sincronización copia `.env.example` a `.env` con la URL y la clave anónima de tu proyecto Supabase y ejecuta `sql/schema_v1.0.sql` en su editor SQL.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Dónde está cada cosa
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Ruta | Contenido |
+|---|---|
+| `docs/LOSFRESITOS_P08_DDS_v1.0.pdf` | Documento de Diseño de Software (IEEE 1016) |
+| `docs/LOSFRESITOS_P02_ERS_v1.1.md` | Requisitos: RF-01…RF-08, RNF-01…RNF-08, CU, HU |
+| `docs/LOSFRESITOS_P07_Trazabilidad_v1.0.csv` | Matriz de trazabilidad RF → HU → CU → clase → tabla → pantalla → prueba |
+| `docs/LOSFRESITOS_P20_Estimacion_v1.0.md` | Estimación por puntos de función |
+| `docs/LOSFRESITOS_S22_ActaInspeccion_v1.0.md` · `docs/LOSFRESITOS_Kanban_final_v1.0.md` | Acta de inspección y Kanban final |
+| `docs/LOSFRESITOS_P08_Presentacion_v1.0.pdf` · `docs/demo/` | Diapositivas y video demo (2 min) |
+| `docs/paquetes/` · `docs/evidencias/` | Paquete arquitectónico P04/P05 y evidencias de ejecución |
+| `uml/` | Diagramas de clases, componentes, despliegue y E/R |
+| `sql/schema_v1.0.sql` | Esquema PostgreSQL normalizado con RLS (modelo del DDS) |
+| `figma-links/` | Prototipo navegable y páginas del archivo Figma |
+| `src/` | App React + TypeScript (Vite, Zustand, Supabase) |
+
+`supabase/schema.sql` es el esquema del prototipo v0 que usa hoy la sincronización; se reemplaza por `sql/schema_v1.0.sql` en el Sprint 1 (deuda DEP-09 del DDS).

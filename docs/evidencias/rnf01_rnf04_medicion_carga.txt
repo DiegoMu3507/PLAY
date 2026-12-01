@@ -1,0 +1,19 @@
+# RNF-01 y RNF-04 · Medición de carga y transferencia · 30/11/2026
+Instrumento: Google Chrome 158.0.8127.88 (headless) vía Playwright; build de producción servido con vite preview.
+Condiciones: perfil Slow 4G de Lighthouse (RTT 150 ms, 1.6 Mbps bajada, 750 Kbps subida), CPU ×4, viewport móvil 360×740.
+load = evento load (pantalla usable); listo = red inactiva, incluye la precarga para uso sin red; KB = bytes transferidos.
+Caché fría = primera visita; caliente = visita siguiente. Mediana de 3 corridas por ruta.
+
+ruta          caché       load ms  listo ms      KB
+/             fria           1315      1784   212.1
+/             caliente        360       766    40.9
+/juegos       fria           1308      1813   214.3
+/juegos       caliente        359       784    43.1
+/informacion  fria           1316      1784   223.5
+/informacion  caliente        361       825    52.4
+/recompensas  fria           1317      1781   213.9
+/recompensas  caliente        360       783    42.8
+peor listo en frío: 1963 ms · máx KB frío: 223.5 · máx KB caliente: 52.4
+
+Datos crudos (JSON):
+[{"route":"/","run":1,"cache":"fria","loadMs":1309,"idleMs":1784,"fcpMs":1396,"kB":212.1},{"route":"/","run":1,"cache":"caliente","loadMs":360,"idleMs":764,"fcpMs":400,"kB":40.9},{"route":"/","run":2,"cache":"fria","loadMs":1315,"idleMs":1775,"fcpMs":1408,"kB":212.1},{"route":"/","run":2,"cache":"caliente","loadMs":361,"idleMs":768,"fcpMs":400,"kB":40.9},{"route":"/","run":3,"cache":"fria","loadMs":1315,"idleMs":1820,"fcpMs":1408,"kB":212.1},{"route":"/","run":3,"cache":"caliente","loadMs":358,"idleMs":766,"fcpMs":400,"kB":40.9},{"route":"/juegos","run":1,"cache":"fria","loadMs":1308,"idleMs":1813,"fcpMs":1384,"kB":214.3},{"route":"/juegos","run":1,"cache":"caliente","loadMs":359,"idleMs":784,"fcpMs":408,"kB":43.1},{"route":"/juegos","run":2,"cache":"fria","loadMs":1315,"idleMs":1963,"fcpMs":1396,"kB":214.3},{"route":"/juegos","run":2,"cache":"caliente","loadMs":362,"idleMs":787,"fcpMs":404,"kB":43.1},{"route":"/juegos","run":3,"cache":"fria","loadMs":1307,"idleMs":1767,"fcpMs":1392,"kB":214.3},{"route":"/juegos","run":3,"cache":"caliente","loadMs":358,"idleMs":775,"fcpMs":412,"kB":43.1},{"route":"/informacion","run":1,"cache":"fria","loadMs":1314,"idleMs":1804,"fcpMs":1396,"kB":223.5},{"route":"/informacion","run":1,"cache":"caliente","loadMs":361,"idleMs":825,"fcpMs":404,"kB":52.4},{"route":"/informacion","run":2,"cache":"fria","loadMs":1316,"idleMs":1784,"fcpMs":1392,"kB":223.5},{"route":"/informacion","run":2,"cache":"caliente","loadMs":361,"idleMs":825,"fcpMs":404,"kB":52.4},{"route":"/informacion","run":3,"cache":"fria","loadMs":1317,"idleMs":1781,"fcpMs":1392,"kB":223.5},{"route":"/informacion","run":3,"cache":"caliente","loadMs":362,"idleMs":834,"fcpMs":412,"kB":52.4},{"route":"/recompensas","run":1,"cache":"fria","loadMs":1318,"idleMs":1781,"fcpMs":1404,"kB":213.9},{"route":"/recompensas","run":1,"cache":"caliente","loadMs":362,"idleMs":784,"fcpMs":400,"kB":42.8},{"route":"/recompensas","run":2,"cache":"fria","loadMs":1316,"idleMs":1850,"fcpMs":1400,"kB":213.9},{"route":"/recompensas","run":2,"cache":"caliente","loadMs":355,"idleMs":773,"fcpMs":396,"kB":42.8},{"route":"/recompensas","run":3,"cache":"fria","loadMs":1317,"idleMs":1781,"fcpMs":1396,"kB":213.9},{"route":"/recompensas","run":3,"cache":"caliente","loadMs":360,"idleMs":783,"fcpMs":408,"kB":42.8}]

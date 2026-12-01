@@ -1,0 +1,10 @@
+# Pruebas unitarias (Vitest) · 30/11/2026 21:05
+
+ RUN  v4.1.5 .
+
+
+ Test Files  5 passed (5)
+      Tests  16 passed (16)
+   Start at  21:05:45
+   Duration  849ms (transform 85ms, setup 161ms, import 545ms, tests 328ms, environment 2.16s)
+
