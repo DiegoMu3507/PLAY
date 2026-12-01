@@ -9,7 +9,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 font-extrabold text-lg text-primary-600 mb-2">
               <span className="text-2xl">🧠</span>
-              <span>MenteFocal</span>
+              <span>TEA PLAY</span>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed">
               Juegos y recursos educativos para niños con TDAH y sus familias.
@@ -41,7 +41,7 @@ export function Footer() {
               Este sitio es educativo e informativo. No reemplaza el diagnóstico ni el tratamiento médico profesional.
             </p>
             <p className="text-xs text-gray-400 mt-2">
-              © {new Date().getFullYear()} MenteFocal
+              © {new Date().getFullYear()} TEA PLAY · Los Fresitos
             </p>
           </div>
         </div>

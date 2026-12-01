@@ -22,7 +22,7 @@ export function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 font-extrabold text-xl text-primary-600">
             <span className="text-2xl">🧠</span>
-            <span>MenteFocal</span>
+            <span>TEA PLAY</span>
           </Link>
 
           {/* Nav desktop */}

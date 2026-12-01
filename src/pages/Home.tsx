@@ -73,7 +73,7 @@ export default function Home() {
       {/* Features */}
       <section className="py-16 px-4 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-center mb-10">¿Qué ofrece MenteFocal?</h2>
+          <h2 className="text-center mb-10">¿Qué ofrece TEA PLAY?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {features.map(({ emoji, title, desc }) => (
               <div key={title} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex gap-4">
